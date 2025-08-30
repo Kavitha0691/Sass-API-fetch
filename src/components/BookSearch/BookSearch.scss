@@ -1,0 +1,143 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.book-search {
+  font-family: $font-stack;
+  background-color: $header-bg;
+  min-height: 100vh;
+  padding: $indent__l;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    &--form {
+      @include flex-center(row, center, center);
+      margin: 0 auto $indent__xl;
+      max-width: 700px;
+      width: 100%;
+      gap: $indent__m;
+
+      input {
+        flex: 1;
+        padding: $indent__base;
+        border: 1px solid $text-color;
+        border-radius: $border-radius;
+        outline: none;
+        @include transition(all);
+
+        @include responsive-font($font-size-base, $font-size-lg, $font-size-xl);
+
+        &:focus {
+          border-color: $primary-color;
+          box-shadow: 0 0 8px rgba($primary-color, 0.4);
+        }
+
+        @include responsive-tablet {
+          padding: $indent__base $indent__sm;
+        }
+      }
+
+      button {
+        background-color: $primary-color;
+        color: white;
+        border: none;
+        padding: $indent__base !important;
+        font-weight: bold;
+        border-radius: $border-radius;
+        cursor: pointer;
+
+        @include responsive-font($font-size-base, $font-size-lg, $font-size-xl);
+
+        &:hover {
+          background-color: darken($primary-color, 10%);
+        }
+
+        &:disabled {
+          background-color: lighten($primary-color, 30%);
+          cursor: not-allowed;
+        }
+
+        @include responsive-tablet {
+          padding: $indent__base $indent__m;
+        }
+
+      }
+
+      @include responsive-mobile {
+        flex-direction: column;
+        gap: $indent__base;
+
+        input,
+        button {
+          width: 100%;
+          padding: $indent__base;
+        }
+      }
+    }
+  }
+
+  &__error {
+    color: red;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: $indent__base;
+    @include responsive-font($font-size-sm, $font-size-base, $font-size-lg);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: $indent__xl;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    @include card-style;
+    padding: $indent__base;
+    text-align: center;
+    @include transition(transform, 0.2s);
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    img {
+      max-width: 100%;
+      height: 250px;
+      border-radius: 6px;
+      margin-bottom: $indent__base;
+
+    }
+
+    .no-cover {
+      background-color: #ddd;
+      height: 180px;
+      @include flex-center;
+      border-radius: 6px;
+      margin-bottom: $indent__base;
+      color: #555;
+      @include responsive-font($font-size-sm, $font-size-base, $font-size-lg);
+    }
+  }
+
+  &__title {
+    margin: $indent__base 0;
+    font-weight: bold;
+    color: $text-color;
+    @include responsive-font($font-size-base, $font-size-lg, $font-size-xl);
+  }
+
+  &__author {
+    color: $text-color;
+    margin-bottom: $indent__base;
+    @include responsive-font($font-size-sm, $font-size-base, $font-size-lg);
+  }
+
+  &__year {
+    color: darken($text-color, 20%);
+    @include responsive-font($font-size-xs, $font-size-sm, $font-size-base);
+  }
+}

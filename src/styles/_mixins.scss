@@ -1,0 +1,57 @@
+@mixin card-style {
+  background-color: $card-bg;
+  border-radius: $border-radius;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@mixin flex-center($direction: row, $justify: center, $align: center) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin transition($properties: all, $duration: 0.3s, $ease: ease-in-out) {
+  transition: $properties $duration $ease;
+}
+
+// =======================================
+// 📱 Responsive Mixins
+// =======================================
+@mixin responsive-mobile {
+  @media (max-width: 480px) {
+    @content;
+  }
+}
+
+@mixin responsive-tablet {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin responsive-desktop {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin responsive-large {
+  @media (min-width: 1200px) {
+    @content;
+  }
+}
+
+@mixin responsive-font($mobile, $tablet, $desktop) {
+  font-size: $mobile;
+
+  @include responsive-tablet {
+    font-size: $tablet;
+  }
+
+  @include responsive-desktop {
+    font-size: $desktop;
+  }
+}
+
+

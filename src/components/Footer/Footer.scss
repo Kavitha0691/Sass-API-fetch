@@ -1,0 +1,22 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.footer {
+  background-color: $header-bg;
+  padding: $indent__m $indent__l;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  text-align: center;
+
+  &__content {
+    @include flex-center(row, center, center);
+
+    &--text {
+      font-family: $font-stack;
+      color: $text-color;
+      margin-bottom: $indent__base;
+
+      @include responsive-font($font-size-base, $font-size-lg, $font-size-xl);
+    }
+  }
+}
